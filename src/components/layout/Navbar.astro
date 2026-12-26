@@ -1,0 +1,164 @@
+---
+import { profile } from '../../data/profile';
+
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { href: '/#projects', label: 'Projects', matchPrefix: '/projects' },
+  { href: '/#experience', label: 'Experience' },
+  { href: '/#skills', label: 'Skills' },
+  { href: '/#about', label: 'About' },
+  { href: '/#contact', label: 'Contact' },
+];
+---
+
+<header
+  class="sticky top-0 z-50 border-b border-white/10 bg-[#070a0f]/90 backdrop-blur-md"
+>
+  <nav
+    aria-label="Primary navigation"
+    class="mx-auto flex max-w-[1100px] items-center justify-between px-4 py-3.5 md:px-6"
+  >
+    <a
+      href="/"
+      class="inline-flex items-center gap-2.5 text-white hover:text-teal-300 transition-colors"
+    >
+      <img
+        src="/favicon.png"
+        alt=""
+        width="32"
+        height="32"
+        decoding="async"
+        class="h-8 w-8 rounded-full border border-teal-400/45 bg-[#0d131d] object-cover"
+      />
+      <span class="font-display text-base font-semibold tracking-tight">
+        {profile.shortName}
+      </span>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <div class="hidden items-center gap-1 md:flex">
+      {
+        navLinks.map((item) => {
+          const isActive = item.matchPrefix
+            ? currentPath.startsWith(item.matchPrefix)
+            : false;
+          return (
+            <a
+              href={item.href}
+              aria-current={isActive ? 'page' : undefined}
+              class:list={[
+                'rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+                isActive
+                  ? 'bg-white/10 text-teal-300'
+                  : 'text-slate-200 hover:bg-white/[0.06] hover:text-white',
+              ]}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </div>
+
+    <div class="hidden items-center gap-3 md:flex">
+      <a
+        href={profile.resumePath}
+        download={profile.resumeFilename}
+        class="inline-flex min-h-[40px] items-center rounded-lg border border-teal-400/45 bg-teal-400/10 px-4 py-1.5 text-sm font-semibold text-teal-200 hover:bg-teal-400/20 transition-colors"
+      >
+        Resume
+      </a>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      id="mobile-menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label="Toggle navigation menu"
+      class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] text-slate-100 hover:border-teal-400/50 md:hidden"
+    >
+      <svg
+        id="menu-icon-open"
+        class="h-5 w-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
+      <svg
+        id="menu-icon-close"
+        class="hidden h-5 w-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div
+    id="mobile-menu"
+    class="hidden border-t border-white/10 bg-[#070a0f] px-4 pb-5 pt-3 md:hidden"
+  >
+    <div class="flex flex-col space-y-1">
+      {
+        navLinks.map((item) => (
+          <a
+            href={item.href}
+            data-mobile-link
+            class="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-base font-medium text-slate-200 hover:bg-white/[0.06] hover:text-teal-300"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <a
+        href={profile.resumePath}
+        download={profile.resumeFilename}
+        class="mt-2 flex min-h-[44px] items-center justify-center rounded-lg border border-teal-400/45 bg-teal-400/15 px-4 py-2 text-sm font-semibold text-teal-200"
+      >
+        Download Resume (PDF)
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const openIcon = document.getElementById('menu-icon-open');
+  const closeIcon = document.getElementById('menu-icon-close');
+
+  function setMenuOpen(open: boolean) {
+    if (!toggleBtn || !mobileMenu || !openIcon || !closeIcon) return;
+    toggleBtn.setAttribute('aria-expanded', String(open));
+    mobileMenu.classList.toggle('hidden', !open);
+    openIcon.classList.toggle('hidden', open);
+    closeIcon.classList.toggle('hidden', !open);
+  }
+
+  toggleBtn?.addEventListener('click', () => {
+    const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+    setMenuOpen(!isExpanded);
+  });
+
+  document.querySelectorAll('[data-mobile-link]').forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      setMenuOpen(false);
+    }
+  });
+</script>

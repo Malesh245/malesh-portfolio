@@ -1,0 +1,57 @@
+---
+import { profile } from '../../data/profile';
+---
+
+<section
+  id="contact"
+  aria-labelledby="contact-heading"
+  class="section-shell"
+>
+  <div class="surface-card max-w-2xl rounded-xl p-6">
+    <h2 id="contact-heading" class="font-display text-2xl font-bold text-white">
+      Contact
+    </h2>
+    <p class="mt-2 text-base text-slate-300">
+      Open to AI Engineer / GenAI &amp; LLM Developer roles and scoped backend collaborations.
+    </p>
+
+    <div class="mt-5 grid gap-3 sm:grid-cols-2 text-sm font-medium">
+      <a
+        href={`mailto:${profile.email}`}
+        class="flex min-h-[44px] items-center justify-between rounded-lg border border-white/15 bg-white/[0.04] px-4 py-2.5 text-white hover:border-teal-400/50 hover:text-teal-300 transition-colors"
+      >
+        <span>Email</span>
+        <span class="text-[13px] text-slate-300 truncate ml-2">{profile.email}</span>
+      </a>
+
+      <a
+        href={profile.githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex min-h-[44px] items-center justify-between rounded-lg border border-white/15 bg-white/[0.04] px-4 py-2.5 text-white hover:border-teal-400/50 hover:text-teal-300 transition-colors"
+      >
+        <span>GitHub</span>
+        <span class="text-[13px] text-slate-300">Malesh245 ↗</span>
+      </a>
+
+      <a
+        href={profile.linkedinUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex min-h-[44px] items-center justify-between rounded-lg border border-white/15 bg-white/[0.04] px-4 py-2.5 text-white hover:border-teal-400/50 hover:text-teal-300 transition-colors"
+      >
+        <span>LinkedIn</span>
+        <span class="text-[13px] text-slate-300">/in/maleshkumar ↗</span>
+      </a>
+
+      <a
+        href={profile.resumePath}
+        download={profile.resumeFilename}
+        class="flex min-h-[44px] items-center justify-between rounded-lg border border-teal-400/45 bg-teal-400/15 px-4 py-2.5 text-teal-200 hover:bg-teal-400/25 transition-colors"
+      >
+        <span>Resume</span>
+        <span class="text-[13px]">Download PDF ↓</span>
+      </a>
+    </div>
+  </div>
+</section>

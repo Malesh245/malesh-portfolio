@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSection from '../components/hero/HeroSection.astro';
+import FeaturedProjectsSection from '../components/sections/FeaturedProjectsSection.astro';
+import ExperienceSection from '../components/sections/ExperienceSection.astro';
+import SkillsSection from '../components/sections/SkillsSection.astro';
+import AboutSection from '../components/sections/AboutSection.astro';
+import ContactSection from '../components/sections/ContactSection.astro';
+import { profile } from '../data/profile';
+---
+
+<BaseLayout
+  title={`${profile.name} — ${profile.primaryTitle}`}
+  description={profile.subheadline}
+  canonicalPath="/"
+>
+  <HeroSection />
+  <FeaturedProjectsSection />
+  <ExperienceSection />
+  <SkillsSection />
+  <AboutSection />
+  <ContactSection />
+</BaseLayout>

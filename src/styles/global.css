@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk Variable", "Space Grotesk", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #070a0f;
+    color: #e2e8f0;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: #070a0f;
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    color: #f8fafc;
+  }
+
+  ::selection {
+    background-color: rgba(45, 212, 191, 0.25);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #2dd4bf;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+.section-shell {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 1100px;
+  padding: 48px 16px;
+}
+
+@media (min-width: 768px) {
+  .section-shell {
+    padding: 80px 24px;
+  }
+}
+
+.surface-card {
+  background-color: #0d131d;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  transition: transform 200ms ease, border-color 200ms ease;
+}
+
+.surface-card-lift:hover {
+  border-color: rgba(45, 212, 191, 0.45);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .surface-card-lift:hover {
+    transform: translateY(-4px);
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: #2dd4bf;
+  color: #070a0f;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  border-radius: 0.5rem;
+}

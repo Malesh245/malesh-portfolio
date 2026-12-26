@@ -1,0 +1,42 @@
+---
+import { profile } from '../../data/profile';
+---
+
+<section
+  id="about"
+  aria-labelledby="about-heading"
+  class="section-shell border-b border-white/10"
+>
+  <h2 id="about-heading" class="font-display text-2xl font-bold text-white sm:text-3xl">
+    About
+  </h2>
+
+  <div class="mt-6 flex flex-col items-start gap-6 sm:flex-row sm:items-center">
+    <div class="w-28 shrink-0 overflow-hidden rounded-xl border border-teal-400/35 bg-[#0d131d] aspect-[1173/1341] sm:w-32">
+      <img
+        src="/Maleshkumar.png"
+        alt={`Portrait of ${profile.name}`}
+        width="1173"
+        height="1341"
+        loading="lazy"
+        decoding="async"
+        class="h-full w-full object-cover object-top"
+      />
+    </div>
+
+    <div class="space-y-1.5 text-base leading-relaxed text-slate-200">
+      <p>
+        I am an AI Engineer based in Mumbai with 3+ years of overall experience, including 2+ years in Generative AI and LLM applications.
+      </p>
+      <p>
+        At Klassroom Edutech, I build Python, Django, and DRF services, manage MongoDB data, and explore Qdrant for vector search.
+      </p>
+      <p>
+        Previously at GenAIKit Software Solution, I shipped FastAPI + Azure OpenAI apps, RAG pipelines, AI agents, and test-set evaluations.
+      </p>
+      <p>
+        I started in 24/7 data center ops at Quess Corp and prioritize deterministic guardrails, safe fallbacks, and automated backend testing.
+      </p>
+    </div>
+  </div>
+</section>

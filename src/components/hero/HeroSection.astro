@@ -1,0 +1,42 @@
+---
+import { profile } from '../../data/profile';
+---
+
+<section
+  aria-labelledby="hero-heading"
+  class="section-shell border-b border-white/10"
+>
+  <div class="max-w-3xl space-y-6">
+    <p class="text-sm font-medium text-teal-300">
+      {profile.name} · {profile.primaryTitle}
+    </p>
+
+    <h1
+      id="hero-heading"
+      class="font-display text-3xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl"
+    >
+      Building reliable LLM backends, RAG pipelines, and guarded AI agents.
+    </h1>
+
+    <p class="max-w-2xl text-base leading-relaxed text-slate-300">
+      AI Engineer with 3+ years of overall experience (2+ years in GenAI) building Python, FastAPI, and Django/DRF systems with deterministic guardrails and structured evaluation.
+    </p>
+
+    <div class="flex flex-wrap items-center gap-4 pt-2">
+      <a
+        href="/#projects"
+        class="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-teal-400 px-6 py-2.5 text-sm font-semibold text-slate-950 hover:bg-teal-300 transition-colors"
+      >
+        View Projects
+      </a>
+
+      <a
+        href={profile.resumePath}
+        download={profile.resumeFilename}
+        class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-white/20 bg-white/[0.04] px-6 py-2.5 text-sm font-medium text-white hover:border-teal-400/60 hover:bg-white/[0.08] transition-colors"
+      >
+        Download Resume
+      </a>
+    </div>
+  </div>
+</section>

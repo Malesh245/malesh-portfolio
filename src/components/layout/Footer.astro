@@ -1,0 +1,15 @@
+---
+import { profile } from '../../data/profile';
+---
+
+<footer class="border-t border-white/10 bg-[#05080c]">
+  <div class="mx-auto flex max-w-[1100px] flex-col gap-3 px-4 py-8 text-[13px] text-slate-300 sm:flex-row sm:items-center sm:justify-between md:px-6">
+    <p>© {new Date().getFullYear()} {profile.name} · {profile.primaryTitle}</p>
+    <div class="flex flex-wrap items-center gap-5">
+      <a href="/projects" class="hover:text-teal-300 transition-colors">Case Studies</a>
+      <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer" class="hover:text-teal-300 transition-colors">GitHub</a>
+      <a href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer" class="hover:text-teal-300 transition-colors">LinkedIn</a>
+      <a href={`mailto:${profile.email}`} class="hover:text-teal-300 transition-colors">Email</a>
+    </div>
+  </div>
+</footer>

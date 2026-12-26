@@ -1,0 +1,279 @@
+---
+import type { ArchitectureDiagramKey } from '../../data/projects';
+
+interface Props {
+  diagramKey: ArchitectureDiagramKey;
+  title: string;
+  summary: string;
+}
+
+const { diagramKey, title, summary } = Astro.props;
+---
+
+<div class="surface-card rounded-xl p-4 sm:p-6" data-arch-diagram>
+  <div class="mb-4 flex flex-wrap items-center justify-between gap-2 text-[13px] text-slate-300">
+    <span class="font-semibold text-teal-300">Architecture — {title}</span>
+    <div class="flex flex-wrap items-center gap-3">
+      <span class="inline-flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-indigo-400"></span>Storage</span>
+      <span class="inline-flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-amber-400"></span>Guardrails</span>
+      <span class="inline-flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-teal-400"></span>AI / LLM</span>
+    </div>
+  </div>
+
+  {diagramKey === 'applyflow-ai' && (
+    <svg viewBox="0 0 760 270" role="img" aria-label={`Architecture diagram for ${title}`} class="h-auto w-full">
+      <title>{title} System Architecture</title>
+      <desc>{summary}</desc>
+      <g stroke="#475569" stroke-width="1.5" fill="none">
+        <path d="M165 75 H215" />
+        <path d="M165 185 H215" />
+        <path d="M365 75 H415" />
+        <path d="M365 185 H415" />
+        <path d="M555 75 H600" />
+        <path d="M555 185 H600" />
+        <path d="M485 110 V150" stroke="#F59E0B" stroke-dasharray="4 3" />
+      </g>
+
+      <g data-arch-node data-node-title="React + WebMCP Client" data-node-desc="Registers typed capabilities via document.modelContext.registerTool using Supabase JWT. Approve/submit routes are intentionally excluded." tabindex="0" role="button" class="cursor-pointer focus:outline-none">
+        <rect x="15" y="40" width="150" height="70" rx="10" fill="#070a0f" stroke="#64748B" />
+        <text x="27" y="65" fill="#F8FAFC" font-size="11.5" font-weight="600">React + WebMCP</text>
+        <text x="27" y="83" fill="#CBD5E1" font-size="9.5">registerTool() · JWT Auth</text>
+        <text x="27" y="97" fill="#2DD4BF" font-size="9">No approve tool exposed</text>
+      </g>
+
+      <g data-arch-node data-node-title="Human UI Approval Gate" data-node-desc="ApplicationReadyCard triggers REST-only continue_auto_apply. Neither a connected agent nor a single click can bypass this boundary." tabindex="0" role="button" class="cursor-pointer focus:outline-none">
+        <rect x="15" y="150" width="150" height="70" rx="10" fill="#070a0f" stroke="#F59E0B" stroke-opacity="0.7" />
+        <text x="27" y="175" fill="#F8FAFC" font-size="11.5" font-weight="600">Human UI Gate</text>
+        <text x="27" y="193" fill="#CBD5E1" font-size="9.5">ApplicationReadyCard</text>
+        <text x="27" y="207" fill="#FBBF24" font-size="9">REST-only Approve &amp; Submit</text>
+      </g>
+
+      <g data-arch-node data-node-title="FastAPI Guardrail Layer" data-node-desc="Verifies JWTs, checks resource ownership, enforces Pydantic schemas, rate limits, and wraps external postings inside <untrusted> prompt fences." tabindex="0" role="button" class="cursor-pointer focus:outline-none">
+        <rect x="215" y="40" width="150" height="70" rx="10" fill="#070a0f" stroke="#F59E0B" stroke-opacity="0.8" />
+        <text x="227" y="65" fill="#F8FAFC" font-size="11.5" font-weight="600">FastAPI Service</text>
+        <text x="227" y="83" fill="#CBD5E1" font-size="9.5">JWT · Rate Limit · Ownership</text>
+        <text x="227" y="97" fill="#FBBF24" font-size="9">&lt;untrusted&gt; prompt fences</text>
+      </g>
+
+      <g data-arch-node data-node-title="Supabase PostgreSQL (RLS)" data-node-desc="Enforces Row Level Security per user, persists application state machine transitions, and logs auditable activity events." tabindex="0" role="button" class="cursor-pointer focus:outline-none">
+        <rect x="215" y="150" width="150" height="70" rx="10" fill="#070a0f" stroke="#818CF8" stroke-opacity="0.8" />
+        <text x="227" y="175" fill="#F8FAFC" font-size="11.5" font-weight="600">Supabase Postgres</text>
+        <text x="227" y="193" fill="#CBD5E1" font-size="9.5">Row Level Security (RLS)</text>
+        <text x="227" y="207" fill="#818CF8" font-size="9">Audit logs · State machine</text>
+      </g>
+
+      <g data-arch-node data-node-title="AIProvider (GeminiProvider)" data-node-desc="Backend-only Protocol abstraction handling structured resume parsing and bounded candidate match explanations." tabindex="0" role="button" class="cursor-pointer focus:outline-none">
+        <rect x="415" y="40" width="140" height="70" rx="10" fill="#070a0f" stroke="#2DD4BF" stroke-opacity="0.8" />
+        <text x="427" y="65" fill="#F8FAFC" font-size="11.5" font-weight="600">AIProvider</text>
+        <text x="427" y="83" fill="#CBD5E1" font-size="9.5">GeminiProvider</text>
+        <text x="427" y="97" fill="#2DD4BF" font-size="9">Resume &amp; explanations</text>
+      </g>
+
+      <g data-arch-node data-node-title="Playwright Browser Session" data-node-desc="Persistent visible browser session mapping fields onto ATS forms, pausing cleanly in LOGIN_REQUIRED or BLOCKED on MFA/CAPTCHA." tabindex="0" role="button" class="cursor-pointer focus:outline-none">
+        <rect x="415" y="150" width="140" height="70" rx="10" fill="#070a0f" stroke="#F59E0B" stroke-opacity="0.7" />
+        <text x="427" y="175" fill="#F8FAFC" font-size="11.5" font-weight="600">Playwright Engine</text>
+        <text x="427" y="193" fill="#CBD5E1" font-size="9.5">Persistent browser session</text>
+        <text x="427" y="207" fill="#FBBF24" font-size="9">Pause on MFA / CAPTCHA</text>
+      </g>
+
+      <g data-arch-node data-node-title="Public Job APIs" data-node-desc="Syncs live postings every 6h from RemoteOK, Arbeitnow, The Muse, Himalayas, and We Work Remotely with zero LLM ingestion cost." tabindex="0" role="button" class="cursor-pointer focus:outline-none">
+        <rect x="600" y="40" width="145" height="70" rx="10" fill="#070a0f" stroke="#64748B" />
+        <text x="612" y="65" fill="#F8FAFC" font-size="11.5" font-weight="600">Public Job APIs</text>
+        <text x="612" y="83" fill="#CBD5E1" font-size="9.5">RemoteOK, Muse, Arbeitnow</text>
+        <text x="612" y="97" fill="#CBD5E1" font-size="9">6h background sync</text>
+      </g>
+
+      <g data-arch-node data-node-title="ATS / Controlled Demo Target" data-node-desc="Verifies genuine submission confirmation or reports FAILED cleanly without guessing success." tabindex="0" role="button" class="cursor-pointer focus:outline-none">
+        <rect x="600" y="150" width="145" height="70" rx="10" fill="#070a0f" stroke="#64748B" />
+        <text x="612" y="175" fill="#F8FAFC" font-size="11.5" font-weight="600">ATS / Demo Target</text>
+        <text x="612" y="193" fill="#CBD5E1" font-size="9.5">Verified form submission</text>
+        <text x="612" y="207" fill="#CBD5E1" font-size="9">Zero guessed fields</text>
+      </g>
+    </svg>
+  )}
+
+  {diagramKey === 'vaniscribe' && (
+    <svg viewBox="0 0 760 250" role="img" aria-label={`Architecture diagram for ${title}`} class="h-auto w-full">
+      <title>{title} System Architecture</title>
+      <desc>{summary}</desc>
+      <g stroke="#475569" stroke-width="1.5" fill="none">
+        <path d="M165 85 H215" />
+        <path d="M365 85 H415" />
+        <path d="M565 85 H610" />
+        <path d="M490 120 V155" stroke="#818CF8" />
+        <path d="M290 120 V155" stroke="#F59E0B" stroke-dasharray="4 3" />
+      </g>
+
+      <g data-arch-node data-node-title="React + Web Audio Capture" data-node-desc="Captures 16kHz mono PCM16 frames via Web Audio API and streams frames over WS /ws/transcribe." tabindex="0" role="button" class="cursor-pointer focus:outline-none">
+        <rect x="15" y="45" width="150" height="80" rx="10" fill="#070a0f" stroke="#64748B" />
+        <text x="27" y="72" fill="#F8FAFC" font-size="11.5" font-weight="600">React + Web Audio</text>
+        <text x="27" y="90" fill="#CBD5E1" font-size="9.5">16kHz Mono PCM16</text>
+        <text x="27" y="106" fill="#2DD4BF" font-size="9">WS /ws/transcribe stream</text>
+      </g>
+
+      <g data-arch-node data-node-title="RealtimeStreamingSession" data-node-desc="Maintains a 250ms circular onset pre-roll and adaptive RMS noise-floor VAD threshold before dispatching inference." tabindex="0" role="button" class="cursor-pointer focus:outline-none">
+        <rect x="215" y="45" width="150" height="80" rx="10" fill="#070a0f" stroke="#F59E0B" stroke-opacity="0.8" />
+        <text x="227" y="72" fill="#F8FAFC" font-size="11.5" font-weight="600">Streaming Session</text>
+        <text x="227" y="90" fill="#CBD5E1" font-size="9.5">250ms Pre-Roll Buffer</text>
+        <text x="227" y="106" fill="#FBBF24" font-size="9">Adaptive RMS Noise VAD</text>
+      </g>
+
+      <g data-arch-node data-node-title="Faster-Whisper Engine" data-node-desc="Runs local CTranslate2 tiny/cpu/int8 inference every ~900ms for partial previews and final segments on speech pause." tabindex="0" role="button" class="cursor-pointer focus:outline-none">
+        <rect x="415" y="45" width="150" height="80" rx="10" fill="#070a0f" stroke="#2DD4BF" stroke-opacity="0.85" />
+        <text x="427" y="72" fill="#F8FAFC" font-size="11.5" font-weight="600">Faster-Whisper</text>
+        <text x="427" y="90" fill="#CBD5E1" font-size="9.5">tiny · cpu · int8 (CTranslate2)</text>
+        <text x="427" y="106" fill="#2DD4BF" font-size="9">~900ms Partial + Final Pass</text>
+      </g>
+
+      <g data-arch-node data-node-title="Script & Language Detection" data-node-desc="Detects Devanagari and Latin characters to tag mixed Hindi-English Hinglish output (hi-en)." tabindex="0" role="button" class="cursor-pointer focus:outline-none">
+        <rect x="610" y="45" width="135" height="80" rx="10" fill="#070a0f" stroke="#2DD4BF" stroke-opacity="0.5" />
+        <text x="622" y="72" fill="#F8FAFC" font-size="11.5" font-weight="600">Script Detector</text>
+        <text x="622" y="90" fill="#CBD5E1" font-size="9.5">Devanagari + Latin</text>
+        <text x="622" y="106" fill="#2DD4BF" font-size="9">hi / en / hi-en tags</text>
+      </g>
+
+      <g data-arch-node data-node-title="Vercel Serverless Adaptation" data-node-desc="Respects the 250 MB serverless bundle cap by falling back to browser Speech Recognition or HTTP WAV chunk endpoints." tabindex="0" role="button" class="cursor-pointer focus:outline-none">
+        <rect x="215" y="155" width="150" height="65" rx="10" fill="#070a0f" stroke="#64748B" />
+        <text x="227" y="180" fill="#F8FAFC" font-size="11" font-weight="600">Vercel Serverless Mode</text>
+        <text x="227" y="198" fill="#CBD5E1" font-size="9">HTTP WAV / Browser STT fallback</text>
+      </g>
+
+      <g data-arch-node data-node-title="PostgreSQL Persistence" data-node-desc="SQLAlchemy 2 + psycopg3 stores finalized transcripts with search, pin toggles, bulk deletion, and TXT/SRT/JSON export." tabindex="0" role="button" class="cursor-pointer focus:outline-none">
+        <rect x="415" y="155" width="330" height="65" rx="10" fill="#070a0f" stroke="#818CF8" stroke-opacity="0.8" />
+        <text x="430" y="180" fill="#F8FAFC" font-size="11.5" font-weight="600">PostgreSQL (SQLAlchemy 2 + psycopg3)</text>
+        <text x="430" y="198" fill="#CBD5E1" font-size="9.5">Transcript CRUD · Search · Pinning · .TXT / .SRT / .JSON Export</text>
+      </g>
+    </svg>
+  )}
+
+  {diagramKey === 'studyitup' && (
+    <svg viewBox="0 0 760 220" role="img" aria-label={`Architecture diagram for ${title}`} class="h-auto w-full">
+      <title>{title} High-Level Architecture</title>
+      <desc>{summary}</desc>
+      <g stroke="#475569" stroke-width="1.5" fill="none">
+        <path d="M180 105 H235" />
+        <path d="M395 105 H445" />
+        <path d="M585 105 H625" />
+      </g>
+
+      <g data-arch-node data-node-title="React + TypeScript Client" data-node-desc="Renders study scheduler, interactive quizzes, progress analytics, gamification, and 3D learning elements." tabindex="0" role="button" class="cursor-pointer focus:outline-none">
+        <rect x="15" y="65" width="165" height="80" rx="10" fill="#070a0f" stroke="#64748B" />
+        <text x="27" y="92" fill="#F8FAFC" font-size="11.5" font-weight="600">React + TypeScript UI</text>
+        <text x="27" y="110" fill="#CBD5E1" font-size="9.5">Study Planner &amp; Quizzes</text>
+        <text x="27" y="126" fill="#CBD5E1" font-size="9">Analytics &amp; Gamification</text>
+      </g>
+
+      <g data-arch-node data-node-title="FastAPI + LangChain Orchestrator" data-node-desc="Routes study planning, learning chat, and adaptive quiz prompts via LangChain workflows behind FastAPI." tabindex="0" role="button" class="cursor-pointer focus:outline-none">
+        <rect x="235" y="65" width="160" height="80" rx="10" fill="#070a0f" stroke="#F59E0B" stroke-opacity="0.7" />
+        <text x="247" y="92" fill="#F8FAFC" font-size="11.5" font-weight="600">FastAPI + LangChain</text>
+        <text x="247" y="110" fill="#CBD5E1" font-size="9.5">Scheduling &amp; Chat Chains</text>
+        <text x="247" y="126" fill="#FBBF24" font-size="9">Adaptive learning routing</text>
+      </g>
+
+      <g data-arch-node data-node-title="Groq LLM API" data-node-desc="Delivers low-latency inference for personalized schedules, interactive study chat, and quiz generation." tabindex="0" role="button" class="cursor-pointer focus:outline-none">
+        <rect x="445" y="65" width="140" height="80" rx="10" fill="#070a0f" stroke="#2DD4BF" stroke-opacity="0.8" />
+        <text x="457" y="92" fill="#F8FAFC" font-size="11.5" font-weight="600">Groq API</text>
+        <text x="457" y="110" fill="#CBD5E1" font-size="9.5">Low-latency LLM inference</text>
+        <text x="457" y="126" fill="#2DD4BF" font-size="9">Plans, quizzes &amp; tutoring</text>
+      </g>
+
+      <g data-arch-node data-node-title="Persistence Layer" data-node-desc="Stores user schedules, quiz progress, and adaptive study activity." tabindex="0" role="button" class="cursor-pointer focus:outline-none">
+        <rect x="625" y="65" width="120" height="80" rx="10" fill="#070a0f" stroke="#818CF8" stroke-opacity="0.7" />
+        <text x="637" y="92" fill="#F8FAFC" font-size="10.5" font-weight="600">Persistence</text>
+        <text x="637" y="110" fill="#CBD5E1" font-size="9">Schedules &amp; user</text>
+        <text x="637" y="124" fill="#CBD5E1" font-size="9">progress data</text>
+      </g>
+    </svg>
+  )}
+
+  {diagramKey === 'advanced-rag-system' && (
+    <svg viewBox="0 0 760 245" role="img" aria-label={`Architecture diagram for ${title}`} class="h-auto w-full">
+      <title>{title} Conceptual Architecture</title>
+      <desc>{summary}</desc>
+      <g stroke="#475569" stroke-width="1.5" fill="none">
+        <path d="M165 80 H215" />
+        <path d="M365 80 H415" />
+        <path d="M565 80 H605" />
+        <path d="M290 115 V155" stroke="#818CF8" />
+      </g>
+
+      <g data-arch-node data-node-title="React Client & Content Admin" data-node-desc="Authenticated interface separating user retrieval queries from knowledge administration." tabindex="0" role="button" class="cursor-pointer focus:outline-none">
+        <rect x="15" y="45" width="150" height="70" rx="10" fill="#070a0f" stroke="#64748B" />
+        <text x="27" y="70" fill="#F8FAFC" font-size="11.5" font-weight="600">React Client &amp; Admin</text>
+        <text x="27" y="88" fill="#CBD5E1" font-size="9.5">User Query + Content Admin</text>
+        <text x="27" y="102" fill="#CBD5E1" font-size="9">Authenticated session</text>
+      </g>
+
+      <g data-arch-node data-node-title="FastAPI Auth & RBAC" data-node-desc="Handles authentication, user management, and access control across query and administration routes." tabindex="0" role="button" class="cursor-pointer focus:outline-none">
+        <rect x="215" y="45" width="150" height="70" rx="10" fill="#070a0f" stroke="#F59E0B" stroke-opacity="0.7" />
+        <text x="227" y="70" fill="#F8FAFC" font-size="11.5" font-weight="600">FastAPI Auth &amp; API</text>
+        <text x="227" y="88" fill="#CBD5E1" font-size="9.5">Auth &amp; User Management</text>
+        <text x="227" y="102" fill="#FBBF24" font-size="9">Admin vs Query routes</text>
+      </g>
+
+      <g data-arch-node data-node-title="Embeddings & Vector Index" data-node-desc="Performs semantic vector similarity search across domain documents." tabindex="0" role="button" class="cursor-pointer focus:outline-none">
+        <rect x="415" y="45" width="150" height="70" rx="10" fill="#070a0f" stroke="#818CF8" stroke-opacity="0.8" />
+        <text x="427" y="70" fill="#F8FAFC" font-size="11.5" font-weight="600">Embeddings &amp; Vector</text>
+        <text x="427" y="88" fill="#CBD5E1" font-size="9.5">Semantic Top-K Search</text>
+        <text x="427" y="102" fill="#818CF8" font-size="9">Vector index retrieval</text>
+      </g>
+
+      <g data-arch-node data-node-title="Grounded LLM Synthesis" data-node-desc="Synthesizes domain responses grounded strictly in retrieved context chunks." tabindex="0" role="button" class="cursor-pointer focus:outline-none">
+        <rect x="605" y="45" width="140" height="70" rx="10" fill="#070a0f" stroke="#2DD4BF" stroke-opacity="0.8" />
+        <text x="617" y="70" fill="#F8FAFC" font-size="11.5" font-weight="600">Grounded LLM</text>
+        <text x="617" y="88" fill="#CBD5E1" font-size="9.5">Context-grounded prompt</text>
+        <text x="617" y="102" fill="#2DD4BF" font-size="9">Domain answers</text>
+      </g>
+
+      <g data-arch-node data-node-title="Knowledge Ingestion Pipeline" data-node-desc="Processes, embeds, and indexes domain documents managed through content administration." tabindex="0" role="button" class="cursor-pointer focus:outline-none">
+        <rect x="215" y="155" width="350" height="60" rx="10" fill="#070a0f" stroke="#818CF8" stroke-opacity="0.7" />
+        <text x="230" y="180" fill="#F8FAFC" font-size="11" font-weight="600">Knowledge Ingestion Pipeline</text>
+        <text x="230" y="198" fill="#CBD5E1" font-size="9">Document Parsing · Chunking · Embedding Indexing · Admin CRUD</text>
+      </g>
+    </svg>
+  )}
+
+  <div
+    data-arch-inspector
+    aria-live="polite"
+    class="mt-4 flex flex-col gap-1 rounded-lg border border-white/10 bg-[#070a0f] px-4 py-3 text-[13px]"
+  >
+    <span data-arch-title class="font-semibold text-teal-300">
+      Click or focus any component block above to inspect its role
+    </span>
+    <span data-arch-desc class="text-slate-300">
+      {summary}
+    </span>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-arch-diagram]').forEach((container) => {
+    const titleEl = container.querySelector<HTMLElement>('[data-arch-title]');
+    const descEl = container.querySelector<HTMLElement>('[data-arch-desc]');
+    const nodes = container.querySelectorAll<SVGGElement>('[data-arch-node]');
+
+    function selectNode(node: SVGGElement) {
+      const title = node.getAttribute('data-node-title');
+      const desc = node.getAttribute('data-node-desc');
+      if (titleEl && title) titleEl.textContent = title;
+      if (descEl && desc) descEl.textContent = desc;
+
+      nodes.forEach((n) => {
+        const rect = n.querySelector('rect');
+        if (!rect) return;
+        rect.setAttribute('stroke-width', n === node ? '2.2' : '1');
+      });
+    }
+
+    nodes.forEach((node) => {
+      node.addEventListener('click', () => selectNode(node));
+      node.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectNode(node);
+        }
+      });
+    });
+  });
+</script>
